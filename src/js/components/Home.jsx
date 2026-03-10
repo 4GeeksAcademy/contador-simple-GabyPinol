@@ -1,26 +1,21 @@
 import React from "react";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
+const Home = (props) => {
 
-//create your first component
-const Home = () => {
+	const digits = props.seconds.toString().padStart(6, "0").split("");
+
 	return (
-		<div className="text-center">
-            
+		<div className="bigCounter d-flex justify-content-center align-items-center bg-black text-white py-5 mt-5">
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+			<div className="digit bg-dark m-1 p-3 rounded display-1">
+				<i className="far fa-clock"></i>
+			</div>
+
+			{digits.map((num, index) => (
+				<div key={index} className="digit bg-dark m-1 p-3 rounded display-1">
+					{num}
+				</div>
+			))}
 		</div>
 	);
 };
